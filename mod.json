@@ -3,9 +3,9 @@
   "gd": {
     "win": "2.2091"
   },
-  "version": "1.0.0",
+  "version": "1.1.0",
   "id": "nerxzuz.runmemory",
   "name": "RunMemory",
   "developer": "Nerxzuz",
-  "description": "A compact session HUD that tracks your current progress, session best, run deaths, and the six latest death percentages."
+  "description": "A polished pause-menu session panel for progress, session best, deaths, attempts, and recent death markers."
 }
