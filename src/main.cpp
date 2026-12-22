@@ -58,7 +58,7 @@ namespace {
                 card->addChild(stripe);
             }
 
-            auto* captionLabel = makeLabel(caption, "chatFont.fnt", 0.32f);
+            auto* captionLabel = makeLabel(caption, "bigFont.fnt", 0.32f);
             if (captionLabel) {
                 captionLabel->setColor({ 166, 193, 220 });
                 captionLabel->setPosition({ 56.f, 38.f });
@@ -132,13 +132,13 @@ namespace {
             this->setID("nerxzuz.runmemory/popup");
             this->setTitle("RUN MEMORY");
 
-            auto* eyebrow = makeLabel("SESSION OVERVIEW", "chatFont.fnt", 0.46f);
+            auto* eyebrow = makeLabel("SESSION OVERVIEW", "bigFont.fnt", 0.46f);
             if (eyebrow) {
                 eyebrow->setColor({ 129, 190, 235 });
                 m_mainLayer->addChildAtPosition(eyebrow, Anchor::Center, ccp(0.f, 112.f));
             }
 
-            auto* currentCaption = makeLabel("CURRENT PROGRESS", "chatFont.fnt", 0.40f);
+            auto* currentCaption = makeLabel("CURRENT PROGRESS", "bigFont.fnt", 0.40f);
             if (currentCaption) {
                 currentCaption->setColor({ 168, 190, 215 });
                 m_mainLayer->addChildAtPosition(currentCaption, Anchor::Center, ccp(0.f, 76.f));
@@ -169,7 +169,7 @@ namespace {
             addStatCard(0.f, "DEATHS", { 255, 105, 132, 255 }, m_deathsValue);
             addStatCard(104.f, "ATTEMPT", { 91, 214, 167, 255 }, m_attemptValue);
 
-            auto* historyTitle = makeLabel("RECENT DEATHS  /  NEWEST FIRST", "chatFont.fnt", 0.36f);
+            auto* historyTitle = makeLabel("RECENT DEATHS  /  NEWEST FIRST", "bigFont.fnt", 0.36f);
             if (historyTitle) {
                 historyTitle->setColor({ 164, 190, 216 });
                 m_mainLayer->addChildAtPosition(historyTitle, Anchor::Center, ccp(0.f, -54.f));
@@ -189,7 +189,7 @@ namespace {
                 m_mainLayer->addChildAtPosition(cell, Anchor::Center, ccp(x, -80.f));
             }
 
-            auto* hint = makeLabel("TRACK YOUR RUN. BEAT YOUR BEST.", "chatFont.fnt", 0.32f);
+            auto* hint = makeLabel("TRACK YOUR RUN. BEAT YOUR BEST.", "bigFont.fnt", 0.32f);
             if (hint) {
                 hint->setColor({ 112, 145, 175 });
                 m_mainLayer->addChildAtPosition(hint, Anchor::Center, ccp(0.f, -104.f));
