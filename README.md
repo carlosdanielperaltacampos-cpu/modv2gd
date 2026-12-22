@@ -24,9 +24,9 @@ RunMemory adds a stopwatch button to the Geometry Dash pause menu. Press it to o
 
 ## Build
 
-This project uses Geode SDK 6.1.0.
+This project targets Geode **v6.1.0** and Geometry Dash **2.2091**.
 
-1. Install the Geode SDK and set the `GEODE_SDK` environment variable.
+1. Install the matching Geode SDK and set the `GEODE_SDK` environment variable.
 2. Configure and build with CMake, or use the GitHub Actions workflow.
 3. Download the packaged `.geode` file from the successful workflow run's artifact.
 
