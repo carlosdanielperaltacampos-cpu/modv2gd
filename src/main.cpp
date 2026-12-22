@@ -148,9 +148,9 @@ namespace {
                 m_mainLayer->addChildAtPosition(m_currentValue, Anchor::Center, ccp(0.f, 52.f));
             }
 
-            addStatCard(-108.f, "BEST", { 255, 194, 82, 255 }, m_bestValue);
+            addStatCard(-96.f, "BEST", { 255, 194, 82, 255 }, m_bestValue);
             addStatCard(0.f, "DEATHS", { 255, 105, 132, 255 }, m_deathsValue);
-            addStatCard(108.f, "ATTEMPT", { 91, 214, 167, 255 }, m_attemptValue);
+            addStatCard(96.f, "ATTEMPT", { 91, 214, 167, 255 }, m_attemptValue);
 
             auto* historyTitle = makeLabel("RECENT DEATHS  /  NEWEST FIRST", "bigFont.fnt", 0.36f);
             if (historyTitle) {
