@@ -2,7 +2,7 @@ name: Build RunMemory
 on:
   workflow_dispatch:
   push:
-    branches: [runmemory]
+    branches: [pause-menu-ui]
 
 jobs:
   build:
@@ -33,5 +33,5 @@ jobs:
         id: build
       - uses: actions/upload-artifact@v4
         with:
-          name: RunMemory-Windows-2.2091
+          name: RunMemory-PauseMenu-Windows-2.2091
           path: ${{ steps.build.outputs.build-output }}
