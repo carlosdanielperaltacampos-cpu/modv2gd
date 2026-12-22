@@ -1,17 +1,18 @@
 # RunMemory
 
-**Every run tells a story. Keep track of yours.**
+**Every run tells a story. Monitor yours.**
 
-RunMemory is a lightweight Geometry Dash session dashboard built right into the pause menu. Check your progress and run statistics in a clean, compact interface—then jump straight back into the level.
+RunMemory is a lightweight Geometry Dash session dashboard built directly into the pause menu. Its telemetry-inspired interface brings your most useful run statistics together without interrupting your level.
 
 ## Features
 
 - **Live progress** — see your current completion percentage.
-- **Session best** — keep track of the highest progress reached in the current level session.
-- **Death tracking** — count your recorded deaths automatically.
+- **Session best** — track the highest progress reached in the current level session.
+- **Death tracking** — count recorded deaths automatically.
 - **Attempt counter** — view the current session attempt count.
 - **Recent deaths** — review your six latest death percentages, newest first.
-- **One-tap session reset** — clear the session statistics and start tracking again.
+- **One-tap session reset** — clear the tracked statistics and start fresh.
+- **Futuristic dashboard** — a refined dark interface with clear stat cards and restrained neon accents.
 
 ## Getting started
 
