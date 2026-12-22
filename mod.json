@@ -3,11 +3,11 @@
   "gd": {
     "win": "2.2091"
   },
-  "version": "v1.2.0",
+  "version": "v1.2.1",
   "id": "nerxzuz.runmemory",
   "name": "RunMemory",
   "developer": "Nerxzuz",
-  "description": "A polished pause-menu session tracker with live progress, personal bests, deaths, attempts, and recent death history.",
+  "description": "A clean, pause-menu session dashboard for Geometry Dash. Track live progress, session best, deaths, attempts, and your latest death percentages in one place.",
   "repository": "https://github.com/carlosdanielperaltacampos-cpu/modv2gd",
   "tags": [
     "utility",
