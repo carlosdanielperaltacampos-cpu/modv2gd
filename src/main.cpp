@@ -48,30 +48,30 @@ namespace {
         }
 
         void addStatCard(float x, char const* caption, ccColor4B accent, CCLabelBMFont*& valueLabel) {
-            auto* card = CCLayerColor::create({ 19, 35, 57, 245 }, 104.f, 58.f);
+            auto* card = CCLayerColor::create({ 19, 35, 57, 248 }, 108.f, 52.f);
             if (!card) return;
             card->setAnchorPoint({ 0.5f, 0.5f });
 
-            auto* stripe = CCLayerColor::create(accent, 3.f, 58.f);
+            auto* stripe = CCLayerColor::create(accent, 3.f, 52.f);
             if (stripe) {
                 stripe->setPosition({ 0.f, 0.f });
                 card->addChild(stripe);
             }
 
-            auto* captionLabel = makeLabel(caption, "chatFont.fnt", 0.39f);
+            auto* captionLabel = makeLabel(caption, "chatFont.fnt", 0.32f);
             if (captionLabel) {
                 captionLabel->setColor({ 166, 193, 220 });
-                captionLabel->setPosition({ 56.f, 43.f });
+                captionLabel->setPosition({ 56.f, 38.f });
                 card->addChild(captionLabel);
             }
 
-            valueLabel = makeLabel("--", "bigFont.fnt", 0.76f);
+            valueLabel = makeLabel("--", "bigFont.fnt", 0.68f);
             if (valueLabel) {
                 valueLabel->setColor({ 255, 255, 255 });
-                valueLabel->setPosition({ 56.f, 20.f });
+                valueLabel->setPosition({ 56.f, 15.f });
                 card->addChild(valueLabel);
             }
-            m_mainLayer->addChildAtPosition(card, Anchor::Center, ccp(x, 3.f));
+            m_mainLayer->addChildAtPosition(card, Anchor::Center, ccp(x, -10.f));
         }
 
         void refreshStats() {
@@ -93,7 +93,7 @@ namespace {
                 m_deathsValue->setString(std::to_string(data.deaths).c_str());
             }
             if (m_attemptValue) {
-                auto value = "ATTEMPT " + std::to_string(data.deaths + 1);
+                auto value = std::to_string(data.deaths + 1);
                 m_attemptValue->setString(value.c_str());
             }
 
@@ -127,7 +127,7 @@ namespace {
 
     protected:
         bool init() override {
-            if (!Popup::init(390.f, 286.f, "GJ_square01.png")) return false;
+            if (!Popup::init(420.f, 310.f, "GJ_square01.png")) return false;
 
             this->setID("nerxzuz.runmemory/popup");
             this->setTitle("RUN MEMORY");
@@ -135,29 +135,29 @@ namespace {
             auto* eyebrow = makeLabel("SESSION OVERVIEW", "chatFont.fnt", 0.46f);
             if (eyebrow) {
                 eyebrow->setColor({ 129, 190, 235 });
-                m_mainLayer->addChildAtPosition(eyebrow, Anchor::Center, ccp(0.f, 105.f));
+                m_mainLayer->addChildAtPosition(eyebrow, Anchor::Center, ccp(0.f, 112.f));
             }
 
             auto* currentCaption = makeLabel("CURRENT PROGRESS", "chatFont.fnt", 0.40f);
             if (currentCaption) {
                 currentCaption->setColor({ 168, 190, 215 });
-                m_mainLayer->addChildAtPosition(currentCaption, Anchor::Center, ccp(0.f, 79.f));
+                m_mainLayer->addChildAtPosition(currentCaption, Anchor::Center, ccp(0.f, 76.f));
             }
 
             m_currentValue = makeLabel("0%", "bigFont.fnt", 1.02f);
             if (m_currentValue) {
                 m_currentValue->setColor({ 255, 255, 255 });
-                m_mainLayer->addChildAtPosition(m_currentValue, Anchor::Center, ccp(0.f, 55.f));
+                m_mainLayer->addChildAtPosition(m_currentValue, Anchor::Center, ccp(0.f, 52.f));
             }
 
-            auto* progressBase = CCLayerColor::create({ 35, 57, 79, 255 }, 286.f, 10.f);
+            auto* progressBase = CCLayerColor::create({ 35, 57, 79, 255 }, 300.f, 9.f);
             if (progressBase) {
                 progressBase->setAnchorPoint({ 0.f, 0.5f });
-                progressBase->setPosition({ -143.f, 37.f });
+                progressBase->setPosition({ -150.f, 27.f });
                 m_mainLayer->addChild(progressBase);
             }
 
-            m_progressFill = CCLayerColor::create({ 62, 196, 255, 255 }, 286.f, 10.f);
+            m_progressFill = CCLayerColor::create({ 62, 196, 255, 255 }, 300.f, 9.f);
             if (m_progressFill) {
                 m_progressFill->setAnchorPoint({ 0.f, 0.5f });
                 m_progressFill->setPosition({ -143.f, 37.f });
@@ -165,34 +165,34 @@ namespace {
                 m_mainLayer->addChild(m_progressFill);
             }
 
-            addStatCard(-112.f, "PERSONAL BEST", { 255, 194, 82, 255 }, m_bestValue);
+            addStatCard(-116.f, "BEST", { 255, 194, 82, 255 }, m_bestValue);
             addStatCard(0.f, "DEATHS", { 255, 105, 132, 255 }, m_deathsValue);
-            addStatCard(112.f, "RUN STATUS", { 91, 214, 167, 255 }, m_attemptValue);
+            addStatCard(116.f, "ATTEMPT", { 91, 214, 167, 255 }, m_attemptValue);
 
-            auto* historyTitle = makeLabel("RECENT DEATHS  /  NEWEST FIRST", "chatFont.fnt", 0.42f);
+            auto* historyTitle = makeLabel("RECENT DEATHS  /  NEWEST FIRST", "chatFont.fnt", 0.36f);
             if (historyTitle) {
                 historyTitle->setColor({ 164, 190, 216 });
-                m_mainLayer->addChildAtPosition(historyTitle, Anchor::Center, ccp(0.f, -39.f));
+                m_mainLayer->addChildAtPosition(historyTitle, Anchor::Center, ccp(0.f, -54.f));
             }
 
             for (std::size_t i = 0; i < m_recentLabels.size(); ++i) {
-                auto* cell = CCLayerColor::create({ 25, 47, 70, 245 }, 43.f, 27.f);
+                auto* cell = CCLayerColor::create({ 25, 47, 70, 245 }, 46.f, 27.f);
                 if (!cell) continue;
                 cell->setAnchorPoint({ 0.5f, 0.5f });
-                auto* label = makeLabel("--", "bigFont.fnt", 0.48f);
+                auto* label = makeLabel("--", "bigFont.fnt", 0.43f);
                 if (label) {
-                    label->setPosition({ 21.5f, 13.5f });
+                    label->setPosition({ 23.f, 13.5f });
                     cell->addChild(label);
                     m_recentLabels[i] = label;
                 }
-                const float x = -145.f + 49.f * static_cast<float>(i) + 21.5f;
-                m_mainLayer->addChildAtPosition(cell, Anchor::Center, ccp(x, -66.f));
+                const float x = -159.f + 53.f * static_cast<float>(i) + 23.f;
+                m_mainLayer->addChildAtPosition(cell, Anchor::Center, ccp(x, -80.f));
             }
 
-            auto* hint = makeLabel("TRACK YOUR RUN. BEAT YOUR BEST.", "chatFont.fnt", 0.36f);
+            auto* hint = makeLabel("TRACK YOUR RUN. BEAT YOUR BEST.", "chatFont.fnt", 0.32f);
             if (hint) {
                 hint->setColor({ 112, 145, 175 });
-                m_mainLayer->addChildAtPosition(hint, Anchor::Center, ccp(0.f, -91.f));
+                m_mainLayer->addChildAtPosition(hint, Anchor::Center, ccp(0.f, -104.f));
             }
 
             auto* menu = CCMenu::create();
@@ -204,7 +204,7 @@ namespace {
                 resetSprite, this, menu_selector(RunMemoryPopup::onResetSession)
             );
             if (resetButton) {
-                resetButton->setPosition({ -78.f, -119.f });
+                resetButton->setPosition({ -88.f, -132.f });
                 menu->addChild(resetButton);
             }
 
@@ -213,7 +213,7 @@ namespace {
                 doneSprite, this, menu_selector(RunMemoryPopup::onDone)
             );
             if (doneButton) {
-                doneButton->setPosition({ 83.f, -119.f });
+                doneButton->setPosition({ 91.f, -132.f });
                 menu->addChild(doneButton);
             }
 
