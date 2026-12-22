@@ -72,7 +72,7 @@ namespace {
                 valueLabel->setPosition({ 52.f, 15.f });
                 card->addChild(valueLabel);
             }
-            m_mainLayer->addChildAtPosition(card, Anchor::Center, ccp(x, -10.f));
+            m_mainLayer->addChildAtPosition(card, Anchor::Center, ccp(x, -18.f));
         }
 
         void refreshStats() {
@@ -112,10 +112,11 @@ namespace {
 
         void onResetSession(CCObject*) {
             auto& data = session();
+            data.currentPercent = 0.f;
+            data.bestPercent = 0.f;
             data.deaths = 0;
             data.recentDeaths.clear();
             data.duplicateDeathGuard = 0.f;
-            data.bestPercent = data.currentPercent;
             refreshStats();
         }
 
@@ -155,7 +156,7 @@ namespace {
             auto* historyTitle = makeLabel("RECENT DEATHS  /  NEWEST FIRST", "bigFont.fnt", 0.36f);
             if (historyTitle) {
                 historyTitle->setColor({ 164, 190, 216 });
-                m_mainLayer->addChildAtPosition(historyTitle, Anchor::Center, ccp(0.f, -48.f));
+                m_mainLayer->addChildAtPosition(historyTitle, Anchor::Center, ccp(0.f, -42.f));
             }
 
             for (std::size_t i = 0; i < m_recentLabels.size(); ++i) {
