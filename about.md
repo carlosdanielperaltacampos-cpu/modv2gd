@@ -1,25 +1,25 @@
 # RunMemory
 
-**Your Geometry Dash session, at a glance.**
+**Every run tells a story. Keep track of yours.**
 
-RunMemory adds a dedicated button to the pause menu. Open it whenever you want a clean overview of your current run, without covering the level while you play.
+RunMemory is a lightweight Geometry Dash session dashboard built right into the pause menu. Check your progress and run statistics in a clean, compact interface—then jump straight back into the level.
 
 ## Features
 
-- **Live progress** — current level progress with a visual progress bar.
-- **Personal best** — the highest percentage reached during the current level session.
-- **Death counter** — recorded deaths during the session.
-- **Attempt status** — a session attempt counter based on recorded deaths.
-- **Recent deaths** — the six latest death percentages, newest first.
-- **Quick reset** — clear the death history and restart the session best from your current progress.
+- **Live progress** — see your current completion percentage.
+- **Session best** — keep track of the highest progress reached in the current level session.
+- **Death tracking** — count your recorded deaths automatically.
+- **Attempt counter** — view the current session attempt count.
+- **Recent deaths** — review your six latest death percentages, newest first.
+- **One-tap session reset** — clear the session statistics and start tracking again.
 
-## How to use
+## Getting started
 
-1. Start a level.
-2. Open the Geometry Dash pause menu.
-3. Press the RunMemory button.
-4. Review your session statistics.
-5. Press **RESET SESSION** to clear the session history, or **DONE** to close the panel.
+1. Enter a Geometry Dash level.
+2. Open the pause menu.
+3. Select the RunMemory button.
+4. Check your session dashboard.
+5. Use **RESET SESSION** to clear the tracked statistics, or **DONE** to close the panel.
 
 ## Compatibility
 
@@ -27,13 +27,13 @@ RunMemory adds a dedicated button to the pause menu. Open it whenever you want a
 - Windows
 - Geode SDK **6.1.0**
 
-## Notes
+## Good to know
 
-- Statistics are held in memory for the current level session.
-- Statistics reset when you leave the level or start another level.
-- RunMemory does not automate gameplay or alter level completion.
+- Statistics are kept in memory for the current level session.
+- Leaving the level or entering another level starts a fresh session.
+- RunMemory is a tracking utility; it does not automate gameplay or modify level completion.
 
 ## Links
 
 - [Source code](https://github.com/carlosdanielperaltacampos-cpu/modv2gd)
-- [Issues and suggestions](https://github.com/carlosdanielperaltacampos-cpu/modv2gd/issues)
+- [Report a bug or suggest an idea](https://github.com/carlosdanielperaltacampos-cpu/modv2gd/issues)
