@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0 — Futuristic dashboard redesign
+
+- Rebuilt the session popup with a darker telemetry-inspired visual hierarchy.
+- Added a LIVE status indicator and a dedicated current-progress panel.
+- Refined BEST, DEATHS, and ATTEMPT cards with cleaner accents and spacing.
+- Shifted the full stat row another 7 points to the left.
+- Restyled recent-death cells and section separators.
+- Preserved the existing tracking, reset, pause-menu access, and close behavior.
+- Updated the mod description and documentation.
+
 ## 1.2.1 — Layout & polish
 
 - Shifted the BEST, DEATHS, and ATTEMPT cards further left for improved visual alignment.
