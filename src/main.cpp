@@ -37,7 +37,6 @@ namespace {
         CCLabelBMFont* m_bestValue = nullptr;
         CCLabelBMFont* m_deathsValue = nullptr;
         CCLabelBMFont* m_attemptValue = nullptr;
-        CCLayerColor* m_progressFill = nullptr;
         std::array<CCLabelBMFont*, 6> m_recentLabels{};
 
         CCLabelBMFont* makeLabel(char const* text, char const* font, float scale) {
@@ -48,7 +47,7 @@ namespace {
         }
 
         void addStatCard(float x, char const* caption, ccColor4B accent, CCLabelBMFont*& valueLabel) {
-            auto* card = CCLayerColor::create({ 19, 35, 57, 248 }, 108.f, 52.f);
+            auto* card = CCLayerColor::create({ 19, 35, 57, 248 }, 104.f, 52.f);
             if (!card) return;
             card->setAnchorPoint({ 0.5f, 0.5f });
 
@@ -61,14 +60,16 @@ namespace {
             auto* captionLabel = makeLabel(caption, "bigFont.fnt", 0.32f);
             if (captionLabel) {
                 captionLabel->setColor({ 166, 193, 220 });
-                captionLabel->setPosition({ 56.f, 38.f });
+                captionLabel->setAnchorPoint({ 0.5f, 0.5f });
+                captionLabel->setPosition({ 52.f, 38.f });
                 card->addChild(captionLabel);
             }
 
             valueLabel = makeLabel("--", "bigFont.fnt", 0.68f);
             if (valueLabel) {
                 valueLabel->setColor({ 255, 255, 255 });
-                valueLabel->setPosition({ 56.f, 15.f });
+                valueLabel->setAnchorPoint({ 0.5f, 0.5f });
+                valueLabel->setPosition({ 52.f, 15.f });
                 card->addChild(valueLabel);
             }
             m_mainLayer->addChildAtPosition(card, Anchor::Center, ccp(x, -10.f));
@@ -81,9 +82,6 @@ namespace {
             if (m_currentValue) {
                 auto value = std::to_string(static_cast<int>(std::lround(current))) + "%";
                 m_currentValue->setString(value.c_str());
-            }
-            if (m_progressFill) {
-                m_progressFill->setScaleX(current / 100.f);
             }
             if (m_bestValue) {
                 auto value = std::to_string(static_cast<int>(std::lround(data.bestPercent))) + "%";
@@ -150,24 +148,9 @@ namespace {
                 m_mainLayer->addChildAtPosition(m_currentValue, Anchor::Center, ccp(0.f, 52.f));
             }
 
-            auto* progressBase = CCLayerColor::create({ 35, 57, 79, 255 }, 300.f, 9.f);
-            if (progressBase) {
-                progressBase->setAnchorPoint({ 0.f, 0.5f });
-                progressBase->setPosition({ -150.f, 27.f });
-                m_mainLayer->addChild(progressBase);
-            }
-
-            m_progressFill = CCLayerColor::create({ 62, 196, 255, 255 }, 300.f, 9.f);
-            if (m_progressFill) {
-                m_progressFill->setAnchorPoint({ 0.f, 0.5f });
-                m_progressFill->setPosition({ -150.f, 27.f });
-                m_progressFill->setScaleX(0.f);
-                m_mainLayer->addChild(m_progressFill);
-            }
-
-            addStatCard(-104.f, "BEST", { 255, 194, 82, 255 }, m_bestValue);
+            addStatCard(-108.f, "BEST", { 255, 194, 82, 255 }, m_bestValue);
             addStatCard(0.f, "DEATHS", { 255, 105, 132, 255 }, m_deathsValue);
-            addStatCard(104.f, "ATTEMPT", { 91, 214, 167, 255 }, m_attemptValue);
+            addStatCard(108.f, "ATTEMPT", { 91, 214, 167, 255 }, m_attemptValue);
 
             auto* historyTitle = makeLabel("RECENT DEATHS  /  NEWEST FIRST", "bigFont.fnt", 0.36f);
             if (historyTitle) {
@@ -181,11 +164,12 @@ namespace {
                 cell->setAnchorPoint({ 0.5f, 0.5f });
                 auto* label = makeLabel("--", "bigFont.fnt", 0.43f);
                 if (label) {
+                    label->setAnchorPoint({ 0.5f, 0.5f });
                     label->setPosition({ 23.f, 13.5f });
                     cell->addChild(label);
                     m_recentLabels[i] = label;
                 }
-                const float x = -159.f + 53.f * static_cast<float>(i) + 23.f;
+                const float x = -132.5f + 53.f * static_cast<float>(i);
                 m_mainLayer->addChildAtPosition(cell, Anchor::Center, ccp(x, -80.f));
             }
 
