@@ -155,7 +155,7 @@ namespace {
             auto* historyTitle = makeLabel("RECENT DEATHS  /  NEWEST FIRST", "bigFont.fnt", 0.36f);
             if (historyTitle) {
                 historyTitle->setColor({ 164, 190, 216 });
-                m_mainLayer->addChildAtPosition(historyTitle, Anchor::Center, ccp(0.f, -54.f));
+                m_mainLayer->addChildAtPosition(historyTitle, Anchor::Center, ccp(0.f, -48.f));
             }
 
             for (std::size_t i = 0; i < m_recentLabels.size(); ++i) {
