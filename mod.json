@@ -7,5 +7,14 @@
   "id": "nerxzuz.runmemory",
   "name": "RunMemory",
   "developer": "Nerxzuz",
-  "description": "A polished pause-menu session panel for progress, session best, deaths, attempts, and recent death markers."
+  "description": "A pause-menu session tracker for progress, personal bests, deaths, attempts, and recent death markers.",
+  "repository": "https://github.com/carlosdanielperaltacampos-cpu/modv2gd",
+  "tags": [
+    "utility",
+    "interface",
+    "enhancement"
+  ],
+  "links": {
+    "source": "https://github.com/carlosdanielperaltacampos-cpu/modv2gd"
+  }
 }
