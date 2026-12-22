@@ -160,14 +160,14 @@ namespace {
             m_progressFill = CCLayerColor::create({ 62, 196, 255, 255 }, 300.f, 9.f);
             if (m_progressFill) {
                 m_progressFill->setAnchorPoint({ 0.f, 0.5f });
-                m_progressFill->setPosition({ -143.f, 37.f });
+                m_progressFill->setPosition({ -150.f, 27.f });
                 m_progressFill->setScaleX(0.f);
                 m_mainLayer->addChild(m_progressFill);
             }
 
-            addStatCard(-116.f, "BEST", { 255, 194, 82, 255 }, m_bestValue);
+            addStatCard(-104.f, "BEST", { 255, 194, 82, 255 }, m_bestValue);
             addStatCard(0.f, "DEATHS", { 255, 105, 132, 255 }, m_deathsValue);
-            addStatCard(116.f, "ATTEMPT", { 91, 214, 167, 255 }, m_attemptValue);
+            addStatCard(104.f, "ATTEMPT", { 91, 214, 167, 255 }, m_attemptValue);
 
             auto* historyTitle = makeLabel("RECENT DEATHS  /  NEWEST FIRST", "chatFont.fnt", 0.36f);
             if (historyTitle) {
