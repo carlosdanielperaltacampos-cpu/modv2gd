@@ -53,13 +53,13 @@ namespace {
         }
 
         void addStatCard(float x, char const* caption, ccColor4B accent, CCLabelBMFont*& valueLabel) {
-            auto* card = CCLayerColor::create({ 13, 30, 49, 250 }, 108.f, 56.f);
+            auto* card = CCLayerColor::create({ 13, 30, 49, 250 }, 94.f, 56.f);
             if (!card) return;
             card->setAnchorPoint({ 0.5f, 0.5f });
 
-            auto* topAccent = CCLayerColor::create(accent, 108.f, 2.f);
+            auto* topAccent = CCLayerColor::create(accent, 94.f, 2.f);
             if (topAccent) {
-                topAccent->setPosition({ 54.f, 55.f });
+                topAccent->setPosition({ 47.f, 55.f });
                 card->addChild(topAccent);
             }
 
@@ -73,7 +73,7 @@ namespace {
             if (captionLabel) {
                 captionLabel->setColor({ 153, 190, 218 });
                 captionLabel->setAnchorPoint({ 0.5f, 0.5f });
-                captionLabel->setPosition({ 56.f, 40.f });
+                captionLabel->setPosition({ 49.f, 40.f });
                 card->addChild(captionLabel);
             }
 
@@ -81,7 +81,7 @@ namespace {
             if (valueLabel) {
                 valueLabel->setColor({ 244, 250, 255 });
                 valueLabel->setAnchorPoint({ 0.5f, 0.5f });
-                valueLabel->setPosition({ 56.f, 17.f });
+                valueLabel->setPosition({ 49.f, 17.f });
                 card->addChild(valueLabel);
             }
 
