@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.2 — Release preparation
+
+- Corrected the target Geode version metadata to the exact v6.1.0 format.
+- Prepared the package metadata for a clean Geode Index submission.
+- Kept the existing pause-menu dashboard and session-tracking behavior unchanged.
+
 ## 1.3.1 — Interface refinement
 
 - Removed the oversized overlay and extra decorative elements.
