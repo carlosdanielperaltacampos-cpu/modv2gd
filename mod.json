@@ -1,0 +1,17 @@
+{
+  "geode": "v6.1.0",
+  "gd": {
+    "win": "2.2091"
+  },
+  "version": "v1.3.2",
+  "id": "nerxzuz.runmemory",
+  "name": "RunMemory",
+  "developer": "Nerxzuz",
+  "description": "A clean Geometry Dash session dashboard in the pause menu. Track current progress, session best, deaths, attempts, and recent death percentages in a compact, game-native interface.",
+  "repository": "https://github.com/carlosdanielperaltacampos-cpu/modv2gd",
+  "tags": ["utility", "interface", "enhancement"],
+  "links": {
+    "source": "https://github.com/carlosdanielperaltacampos-cpu/modv2gd",
+    "issues": "https://github.com/carlosdanielperaltacampos-cpu/modv2gd/issues"
+  }
+}
