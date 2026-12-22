@@ -2,9 +2,40 @@ name: Build RunMemory
 on:
   workflow_dispatch:
   push:
-    branches: [main, pause-menu-ui]
+    branches: [main]
 
 jobs:
+  inspect-existing-release:
+    name: Validate existing repository .geode
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the existing Release asset (no rebuild)
+        run: |
+          curl --fail --location --show-error \
+            "https://github.com/carlosdanielperaltacampos-cpu/modv2gd/releases/download/runmemory/nerxzuz.runmemory.geode" \
+            --output nerxzuz.runmemory.geode
+          sha256sum nerxzuz.runmemory.geode
+          python3 - <<'PY'
+          import json
+          import zipfile
+          from pathlib import Path
+          p = Path("nerxzuz.runmemory.geode")
+          print(f"Downloaded bytes: {p.stat().st_size}")
+          with zipfile.ZipFile(p) as z:
+              bad = z.testzip()
+              if bad is not None:
+                  raise SystemExit(f"ZIP integrity failure at: {bad}")
+              names = z.namelist()
+              print("Archive entries:")
+              for name in names:
+                  print(f" - {name}")
+              if "mod.json" not in names:
+                  raise SystemExit("Missing mod.json inside existing .geode")
+              manifest = json.loads(z.read("mod.json"))
+              print("Embedded manifest:")
+              print(json.dumps({k: manifest.get(k) for k in ("id", "version", "geode", "gd")}, indent=2))
+          PY
+
   build:
     name: Windows / Geometry Dash 2.2091
     runs-on: windows-latest
