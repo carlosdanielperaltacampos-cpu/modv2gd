@@ -3,11 +3,11 @@
   "gd": {
     "win": "2.2091"
   },
-  "version": "v1.1.0",
+  "version": "v1.2.0",
   "id": "nerxzuz.runmemory",
   "name": "RunMemory",
   "developer": "Nerxzuz",
-  "description": "A pause-menu session tracker for progress, personal bests, deaths, attempts, and recent death markers.",
+  "description": "A polished pause-menu session tracker with live progress, personal bests, deaths, attempts, and recent death history.",
   "repository": "https://github.com/carlosdanielperaltacampos-cpu/modv2gd",
   "tags": [
     "utility",
@@ -15,6 +15,7 @@
     "enhancement"
   ],
   "links": {
-    "source": "https://github.com/carlosdanielperaltacampos-cpu/modv2gd"
+    "source": "https://github.com/carlosdanielperaltacampos-cpu/modv2gd",
+    "issues": "https://github.com/carlosdanielperaltacampos-cpu/modv2gd/issues"
   }
 }
